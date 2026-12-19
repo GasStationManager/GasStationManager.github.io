@@ -1,0 +1,10 @@
+---
+layout: post
+title:  "Rave"
+date:   2026-12-19 07:30:00 +0000
+categories: AI
+---
+
+The world of mathematics is going through a transformation by advances in AI. Frontier models by Anthropic and OpenAI, sometimes guided by human mathematicians, have conquered famous open problems, from the Navier-Stokes equations earlier this year to the more recent proof of the Riemann hypothesis; also open problems from theoretical computer science, like VP versus VNP, the unique games conjecture, and resolving the matrix multiplication exponent.
+
+Many of these proof announcements came with a formal Lean proof as well.
