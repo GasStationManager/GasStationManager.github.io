@@ -12,3 +12,10 @@ Many of these proof announcements came with a formal Lean proof as well.
 Lean, and frontier AI's ability to write proofs in Lean, is playing an important role here. Without these Lean proofs of the Riemann hypothesis etc., we humans would have much less certainty about whether these open problems have been solved.
 
 I want this, but also for software, especially AI-written software, which is most of the software being written today. Indeed, promoting machine-checkable proofs of correctness and safety of AI-written code has been our goal since the beginning of this blog. Now, the models and coding agents are finally good at Lean.
+
+And we are starting to see more AI-driven software verification projects, including Anthropic and Theorem's [verification of 123 open source libraries](https://www.anthropic.com/research/formal-verification) and Axiom's [verification of OpenSSL](https://axiommath.ai/research/technical-report-openssl).
+The larger of these projects tend to involve agent swarms and are still significant undertakings in terms of requirements on API tokens and compute, and as such, feasible only for well-funded private labs.
+
+I believe this doesn't have to be the case. Individual researchers, hobbyists, and small organizations can crowdsource their resources together to collaborate on large projects. And the nature of formally verified software makes this kind of crowdsourcing particularly attractive, because of the prospect of decomposing into subcomponents with formally specified interfaces.
+
+To help facilitate this, I am releasing [Rave](https://github.com/GasStationManager/rave): a collaboration protocol and set of tools for building formally verified software by leveraging agents owned by different parties. Subtasks are defined by a formal interface, with the signature of the function to be implemented and a formal specification of the behavior in terms of pre- and post-conditions. An agent submitting a contribution needs to also provide a formal proof that the code satisfies the spec, and the contribution will be judged acceptable only when the proof passes the proof checker.
