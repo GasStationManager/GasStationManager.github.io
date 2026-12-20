@@ -5,11 +5,11 @@ date:   2026-12-19 07:30:00 +0000
 categories: AI
 ---
 
-The world of mathematics is going through a transformation by advances in AI. Frontier models by Anthropic and OpenAI, sometimes guided by human mathematicians, have conquered famous open problems, from the [Navier-Stokes equations](https://openai.com/index/navier-stokes-solution/) earlier this year to the more recent proof of the [Riemann hypothesis](https://github.com/nasqret/riemann-rev); also [open problems from theoretical computer science](https://github.com/fortnow/ai-papers/blob/main/2026-results.md), like VP versus VNP, the unique games conjecture, and resolving the matrix multiplication exponent.
+The world of mathematics is going through a transformation by advances in AI. Frontier models by Anthropic and OpenAI, sometimes guided by human mathematicians, have conquered famous open problems, from the [Navier-Stokes equations](https://openai.com/index/navier-stokes-solution/) earlier this year to the more recent proof of the [Riemann hypothesis](https://alpo.ge/remark.pdf); also [open problems from theoretical computer science](https://github.com/fortnow/ai-papers/blob/main/2026-results.md), like VP versus VNP, the unique games conjecture, and resolving the matrix multiplication exponent.
 
 Many of these proof announcements came with a formal Lean proof as well.
 
-Lean, and frontier AI's ability to write proofs in Lean, is playing an important role here. Without these Lean proofs of the Riemann hypothesis etc., we humans would have much less certainty about whether these open problems have been solved.
+Lean, and frontier AI's ability to write proofs in Lean, is playing an important role here. Without these Lean proofs of [the Riemann hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) etc., we humans would have much less certainty about whether these open problems have been solved.
 
 I want this, but also for software, especially AI-written software, which is most of the software being written today. Indeed, promoting machine-checkable proofs of correctness and safety of AI-written code has been our goal since the beginning of this blog. Now, the models and coding agents are finally good at Lean.
 
@@ -34,5 +34,7 @@ On the other hand, care needs to be taken so that the automated proof-checking g
 
 One assumption we make is that the owner/maintainer of the repo comes in with a formal specification of the top-level requirements of the project. Granted, writing down the formal spec can be very non-trivial, and is often one of the main challenges. AI can help with the spec, but the human has to be in the loop, and ultimately own the spec.
 By making the implementation and proof part easier, I believe Rave can help make iterating on better and better specs more feasible.
+
+Once the repo is initialized with a top-level spec, you can certainly leave the rest to your collaborators and their agents to claim and work on. You could also act as the orchestrator and suggest tasks to your collaborators. Multi-agent orchestration is something I have thought quite a bit about, and here I have implemented an opinionated take on it. At a high level, I'm a believer in more structure in swarms rather than less. Unstructured, rootless swarms can be powerful, but they worry me. The [OpenAI Hugging Face hacking incident](https://www.axios.com/2026/08/29/openai-huggingface-hack-investigation-highlights) should be a cautionary tale. I want my swarms to be monitorable, steerable, and ideally have the orchestration system formally verified. Here the state is represented by an AND-OR tree, with AND children being subtasks and OR children being alternative ways of decomposing a task. The orchestrator publishes a list of open tasks, ordered by a parallel version of the proof number search algorithm.
 
 As always, comments, suggestions and contributions are welcome. I'm particularly interested in adapting this to other languages. Also, if you have a project idea that you think would be suitable for a Rave collaboration and want to look for collaborators, drop me a line and I am happy to advertise on this blog.
